@@ -24,6 +24,9 @@ abstract class RandomAccessSource {
   /// Gets the current position in the source.
   Future<int> position();
 
+  /// Returns whether the source supports seeking.
+  Future<bool> seekable();
+
   /// Low-level position setter; use trySeek or mustSeek instead.
   @protected
   Future<void> seekCore(int position);

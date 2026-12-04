@@ -44,6 +44,9 @@ class OffsetRASource extends RandomAccessSource {
   Future<int> position() async => await _source.position() - positionOffset;
 
   @override
+  Future<bool> seekable() => _source.seekable();
+
+  @override
   Future<void> seekCore(int position) =>
       _source.seekCore(positionOffset + position);
 

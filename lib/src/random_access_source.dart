@@ -19,6 +19,9 @@ abstract class RandomAccessSource {
   /// Gets the current position in the source.
   Future<int> position();
 
+  /// Returns whether the source supports seeking.
+  Future<bool> seekable();
+
   /// Sets the current position without checking whether [position] is valid.
   ///
   /// Do not call this directly; use [trySeek] or [mustSeek].

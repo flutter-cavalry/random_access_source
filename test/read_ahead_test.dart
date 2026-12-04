@@ -40,6 +40,15 @@ void main() {
     expect(source.seeks, [2]);
   });
 
+  test('Reports wrapped source seekability', () async {
+    final source = _TrackingSource(_bytes(4), isSeekable: false);
+    final buffered = ReadAheadRASource(source);
+    final offset = OffsetRASource(source, positionOffset: 1);
+
+    expect(await buffered.seekable(), isFalse);
+    expect(await offset.seekable(), isFalse);
+  });
+
   test('A seek before the first read overrides the wrapped position', () async {
     final source = _TrackingSource(_bytes(6));
     await source.mustSeek(2);
@@ -207,11 +216,12 @@ Uint8List _bytes(int length) =>
     Uint8List.fromList(List<int>.generate(length, (index) => index));
 
 class _TrackingSource extends RandomAccessSource {
-  _TrackingSource(Uint8List bytes, {this.maxRead})
+  _TrackingSource(Uint8List bytes, {this.maxRead, this.isSeekable = true})
       : _source = BytesRASource(bytes);
 
   final BytesRASource _source;
   final int? maxRead;
+  final bool isSeekable;
   final List<int> reads = [];
   final List<int> seeks = [];
   bool failNextRead = false;
@@ -228,6 +238,9 @@ class _TrackingSource extends RandomAccessSource {
 
   @override
   Future<int> position() => _source.position();
+
+  @override
+  Future<bool> seekable() async => isSeekable;
 
   @override
   Future<Uint8List> read(int count) async {

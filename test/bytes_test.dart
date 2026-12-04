@@ -110,6 +110,12 @@ void main() {
     await src.close();
   });
 
+  test('Seekable', () async {
+    final src = await _bytesSource();
+    expect(await src.seekable(), isTrue);
+    await src.close();
+  });
+
   test('trySeek returns false for positions outside the source', () async {
     final src = await _bytesSource();
 

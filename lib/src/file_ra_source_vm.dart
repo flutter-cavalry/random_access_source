@@ -33,6 +33,9 @@ class FileRASource extends base.FileRASource {
   Future<int> position() => _file.position();
 
   @override
+  Future<bool> seekable() async => true;
+
+  @override
   Future<void> seekCore(int position) async {
     await _file.setPosition(position);
   }

@@ -89,6 +89,12 @@ class ReadAheadRASource extends RandomAccessSource {
   }
 
   @override
+  Future<bool> seekable() {
+    _checkOpen();
+    return _source.seekable();
+  }
+
+  @override
   Future<void> seekCore(int position) async {
     _checkOpen();
     _position = position;

@@ -29,6 +29,9 @@ class BytesRASource extends RandomAccessSource {
   Future<int> position() async => _syncSource.position();
 
   @override
+  Future<bool> seekable() async => true;
+
+  @override
   Future<void> seekCore(int position) async =>
       _syncSource._setPosition(position);
 

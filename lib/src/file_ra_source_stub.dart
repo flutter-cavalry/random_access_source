@@ -28,6 +28,10 @@ abstract class FileRASource extends base.FileRASource {
       throw UnsupportedError('Not supported on this platform.');
 
   @override
+  Future<bool> seekable() =>
+      throw UnsupportedError('Not supported on this platform.');
+
+  @override
   Future<void> seekCore(int position) =>
       throw UnsupportedError('Not supported on this platform.');
 

@@ -44,6 +44,9 @@ class FileRASource extends base.FileRASource {
   Future<int> position() => _bytes.position();
 
   @override
+  Future<bool> seekable() => _bytes.seekable();
+
+  @override
   Future<void> seekCore(int position) => _bytes.seekCore(position);
 
   @override

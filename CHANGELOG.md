@@ -1,3 +1,7 @@
+## 5.1.0
+
+- Add `seekable()` to report whether a source supports seeking.
+
 ## 5.0.0
 
 - **BREAKING** Replace `seek` with protected `seekCore`. Callers should use `trySeek` (returns false if seeking fails) or `mustSeek` (throws if seeking fails).
